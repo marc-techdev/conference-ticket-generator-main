@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Generate your personalized ticket for Coding Conf 2025 — the biggest coding conference of the year in Austin, TX."
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="./dist/output.css" />
+
+    <title>Frontend Mentor | Conference Ticket Generator</title>
+  </head>
+  <body>
+    <!-- ========== BACKGROUND ========== -->
+    <picture>
+      <source
+        srcset="./assets/images/background-desktop.png"
+        media="(min-width: 1024px)"
+      />
+      <source
+        srcset="./assets/images/background-tablet.png"
+        media="(min-width: 768px)"
+      />
+      <img
+        src="./assets/images/background-mobile.png"
+        alt=""
+        class="page-bg"
+        aria-hidden="true"
+      />
+    </picture>
+
+    <!-- ========== DECORATIVE PATTERNS ========== -->
+    <img
+      src="./assets/images/pattern-squiggly-line-top.svg"
+      alt=""
+      class="pattern pattern--squiggly-top"
+      aria-hidden="true"
+    />
+    <picture>
+      <source
+        srcset="./assets/images/pattern-squiggly-line-bottom-desktop.svg"
+        media="(min-width: 1024px)"
+      />
+      <img
+        src="./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg"
+        alt=""
+        class="pattern pattern--squiggly-bottom"
+        aria-hidden="true"
+      />
+    </picture>
+    <img
+      src="./assets/images/pattern-circle.svg"
+      alt=""
+      class="pattern pattern--circle"
+      style="top: 50%; right: 5%; width: 180px; opacity: 0.25"
+      aria-hidden="true"
+    />
+    <img
+      src="./assets/images/pattern-circle.svg"
+      alt=""
+      class="pattern pattern--circle"
+      style="top: 55%; right: 8%; width: 120px; opacity: 0.15"
+      aria-hidden="true"
+    />
+    <img
+      src="./assets/images/pattern-lines.svg"
+      alt=""
+      class="pattern pattern--circle"
+      style="bottom: 10%; left: -3%; width: 280px; opacity: 0.2"
+      aria-hidden="true"
+    />
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-container">
+      <!-- Logo -->
+      <div class="logo">
+        <img
+          src="./assets/images/logo-full.svg"
+          alt="Coding Conf logo"
+          width="200"
+          height="26"
+        />
+      </div>
+
+      <!-- ==========================
+         FORM VIEW
+         ========================== -->
+      <section id="form-view" aria-label="Registration form">
+        <div class="heading">
+          <h1>Your Journey to Coding Conf 2025 Starts Here!</h1>
+          <p>Secure your spot at next year's biggest coding conference.</p>
+        </div>
+
+        <form id="ticket-form" novalidate>
+          <!-- Avatar Upload -->
+          <div class="form-group">
+            <label class="form-label" id="upload-label">Upload Avatar</label>
+
+            <!-- Upload Zone (initial state) -->
+            <div
+              id="upload-zone"
+              class="upload-zone"
+              role="button"
+              tabindex="0"
+              aria-labelledby="upload-label"
+              aria-describedby="upload-info"
+            >
+              <div class="upload-zone__icon">
+                <img
+                  src="./assets/images/icon-upload.svg"
+                  alt=""
+                  aria-hidden="true"
+                  width="24"
+                  height="24"
+                />
+              </div>
+              <span class="upload-zone__text"
+                >Drag and drop or click to upload</span
+              >
+            </div>
+
+            <!-- Upload Preview (after image selected) -->
+            <div id="upload-preview" class="upload-preview view-hidden">
+              <img
+                id="preview-avatar"
+                class="upload-preview__avatar"
+                src=""
+                alt="Uploaded avatar preview"
+              />
+              <div class="upload-preview__actions">
+                <button
+                  type="button"
+                  id="btn-remove"
+                  class="upload-preview__btn"
+                >
+                  Remove image
+                </button>
+                <button
+                  type="button"
+                  id="btn-change"
+                  class="upload-preview__btn"
+                >
+                  Change image
+                </button>
+              </div>
+            </div>
+
+            <!-- Hidden file input -->
+            <input
+              type="file"
+              id="avatar-input"
+              accept="image/jpeg,image/png"
+              class="hidden"
+              aria-hidden="true"
+            />
+
+            <!-- Upload Info / Error -->
+            <div id="upload-info" class="upload-info">
+              <img
+                src="./assets/images/icon-info.svg"
+                alt=""
+                aria-hidden="true"
+                width="16"
+                height="16"
+              />
+              <span id="upload-info-text"
+                >Upload your photo (JPG or PNG, max size: 500KB).</span
+              >
+            </div>
+          </div>
+
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="full-name" class="form-label">Full Name</label>
+            <input
+              type="text"
+              id="full-name"
+              name="fullName"
+              class="form-input"
+              required
+              autocomplete="name"
+            />
+            <span class="field-error" id="name-error">
+              <img
+                src="./assets/images/icon-info.svg"
+                alt=""
+                aria-hidden="true"
+                width="16"
+                height="16"
+              />
+              <span>Please enter your full name.</span>
+            </span>
+          </div>
+
+          <!-- Email Address -->
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-input"
+              placeholder="example@email.com"
+              required
+              autocomplete="email"
+            />
+            <span class="field-error" id="email-error">
+              <img
+                src="./assets/images/icon-info.svg"
+                alt=""
+                aria-hidden="true"
+                width="16"
+                height="16"
+              />
+              <span>Please enter a valid email address.</span>
+            </span>
+          </div>
+
+          <!-- GitHub Username -->
+          <div class="form-group">
+            <label for="github" class="form-label">GitHub Username</label>
+            <input
+              type="text"
+              id="github"
+              name="github"
+              class="form-input"
+              placeholder="@yourusername"
+              required
+              autocomplete="username"
+            />
+            <span class="field-error" id="github-error">
+              <img
+                src="./assets/images/icon-info.svg"
+                alt=""
+                aria-hidden="true"
+                width="16"
+                height="16"
+              />
+              <span>Please enter your GitHub username.</span>
+            </span>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" id="btn-submit" class="btn-generate">
+            Generate My Ticket
+          </button>
+        </form>
+      </section>
+
+      <!-- ==========================
+         TICKET VIEW (hidden by default)
+         ========================== -->
+      <section
+        id="ticket-view"
+        class="view-hidden"
+        aria-label="Generated ticket"
+      >
+        <div class="ticket-heading">
+          <h1>
+            Congrats, <span id="congrats-name" class="name-highlight"></span>!
+            Your ticket is ready.
+          </h1>
+          <p>
+            We've emailed your ticket to
+            <span id="congrats-email" class="email-highlight"></span> and will
+            send updates in the run up to the event.
+          </p>
+        </div>
+
+        <!-- Ticket Card -->
+        <div class="ticket-card">
+          <img
+            src="./assets/images/pattern-ticket.svg"
+            alt=""
+            class="ticket-card__bg"
+            aria-hidden="true"
+          />
+          <div class="ticket-card__inner">
+            <!-- Main Content -->
+            <div class="ticket-card__main">
+              <div class="ticket-card__logo">
+                <img
+                  src="./assets/images/logo-mark.svg"
+                  alt=""
+                  aria-hidden="true"
+                  width="28"
+                  height="28"
+                />
+                <span>Coding Conf</span>
+              </div>
+              <p class="ticket-card__date">Jan 31, 2025 / Austin, TX</p>
+
+              <div class="ticket-card__user">
+                <img
+                  id="ticket-avatar"
+                  class="ticket-card__avatar"
+                  src="./assets/images/image-avatar.jpg"
+                  alt="User avatar"
+                />
+                <div>
+                  <p id="ticket-name" class="ticket-card__name"></p>
+                  <div class="ticket-card__github">
+                    <img
+                      src="./assets/images/icon-github.svg"
+                      alt=""
+                      aria-hidden="true"
+                      width="14"
+                      height="14"
+                    />
+                    <span id="ticket-github"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stub -->
+            <div class="ticket-card__stub">
+              <span id="ticket-number" class="ticket-card__number"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== ATTRIBUTION ========== -->
+    <footer class="attribution">
+      Challenge by
+      <a
+        href="https://www.frontendmentor.io?ref=challenge"
+        target="_blank"
+        rel="noopener"
+        >Frontend Mentor</a
+      >. Coded by <a href="#">Marc Ryan Dela Cruz</a>.
+    </footer>
+
+    <script src="./src/app.js"></script>
+  </body>
+</html>
